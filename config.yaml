@@ -1,0 +1,46 @@
+# Distillation Configuration
+# Adjust these settings to control generation behavior.
+# Domain: finance (change to match your industry)
+
+domain: finance
+
+generation:
+  total_examples: 200
+  eval_fraction: 0.1       # 10% held out for evaluation
+  batch_size: 5            # examples per API call (bulk mode)
+  max_retries: 4
+  seed: 42
+
+  # Task type distribution (weights must sum to 1.0)
+  task_weights:
+    credit_risk_reasoning: 0.25
+    transaction_anomaly: 0.20
+    fraud_review: 0.20
+    adverse_action_explanation: 0.15
+    customer_support: 0.10
+    risk_assessment: 0.10
+
+gemini:
+  model: gemini-1.5-flash
+  max_output_tokens: 1024
+  temperature: 0.8
+  top_p: 0.95
+
+output:
+  directory: outputs
+  train_file: outputs/train.jsonl
+  eval_file: outputs/eval.jsonl
+
+quality:
+  min_output_length: 40    # characters
+  max_output_length: 2000
+
+rate_limit:
+  requests_per_minute: 60
+  sleep_between_batches: 1.0  # seconds
+
+# Blocked terms - update for your domain
+blocked_terms:
+  - "CONFIDENTIAL"
+  - "INTERNAL USE ONLY"
+  - "DO NOT DISTRIBUTE"
